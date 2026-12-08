@@ -42,7 +42,7 @@
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 96px;
+      padding-bottom: 112px;
     }
 
     /* Top Hospitality Header */
@@ -391,7 +391,7 @@
       bottom: 0;
       z-index: 40;
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(255, 253, 249, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
@@ -404,12 +404,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .floating-meta {
       font-size: 12px;
       line-height: 1.35;
+      min-width: 0;
     }
 
     .floating-meta strong {
@@ -419,27 +420,93 @@
     }
 
     .floating-meta span {
+      display: block;
       color: var(--muted);
     }
 
-    .call-btn {
-      flex: 0 0 auto;
-      display: inline-flex;
+    .action-group {
+      display: flex;
       align-items: center;
       gap: 7px;
+      flex: 0 0 auto;
+    }
+
+    /* Mau 1: Do cam (Hotline di dong) */
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      background: linear-gradient(135deg, #c62828 0%, #8e1515 100%);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(181, 36, 43, 0.28);
+      box-shadow: 0 6px 16px rgba(198, 40, 40, 0.28);
       transition: transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .call-btn:active {
       transform: scale(0.98);
+    }
+
+    .or-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+/* Mau 2: Dien thoai noi bo 555 */
+.desk-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #142236 0%, #243b5a 100%); /* <-- Đổi 2 mã màu này */
+  color: #ffffff; /* <-- Màu chữ dòng "Gọi số nội bộ" */
+  border: 1px solid #0c1522; /* <-- Đổi màu viền */
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.22;
+  padding: 7px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(20, 34, 54, 0.24);
+  white-space: nowrap;
+}
+
+.desk-btn strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f3d08a; /* <-- Đổi màu số 555 */
+}
+```[cite: 19]
+
+### Một số bảng màu gợi ý thay thế nhanh
+* **Xanh ngọc / Teal (nổi bật trên nền đỏ & xanh navy):** đổi `background` thành `linear-gradient(135deg, #0f766e 0%, #115e59 100%)`, `border-color: #0d4f4a`, và `.desk-btn strong` giữ `color: #fef08a` hoặc `#ffffff`.
+* **Vàng đồng / Gold sang trọng:** đổi `background` thành `linear-gradient(135deg, #b48228 0%, #d4a349 100%)`, `border-color: #8f6418`, `color: #ffffff`, và `.desk-btn strong` dùng `color: #fffdf9`.
+* **Màu đơn sắc (không dùng gradient):** thay cả dòng `background: linear-gradient(...)` thành `background: #1e3a5f;` (hoặc mã màu đơn bất kỳ).
+
+### Các bước áp dụng và kiểm tra
+1. Sửa mã màu trong `.desk-btn` và `.desk-btn strong`, lưu file `index.html`[cite: 19].
+2. Upload file `index.html` lên GitHub repository **`QR-TTC`** (nhánh `main`) và chờ GitHub Pages cập nhật (~1–2 phút).
+3. **Kiểm tra xác nhận (Verification):** Mở trang `[https://thangle125-coder.github.io/QR-TTC/](https://thangle125-coder.github.io/QR-TTC/)` trên trình duyệt hoặc điện thoại, nhấn `Ctrl + F5` (hoặc xóa cache trình duyệt) để xác nhận nút **Gọi số nội bộ 555** đã đổi sang màu mới và vẫn đọc rõ chữ lẫn số **555**[cite: 19].
+
+
+    @media (max-width: 480px) {
+      .floating-inner {
+        flex-wrap: wrap;
+      }
+      .action-group {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .desk-btn,
+      .call-btn {
+        flex: 1;
+      }
     }
 
     @media (min-width: 640px) {
@@ -686,6 +753,7 @@
     </div>
 
     <footer class="policy-card">
+      <p>Đặt món qua điện thoại bàn tại phòng: bấm số nội bộ <strong>555</strong> (hoặc gọi trực tiếp qua nút đặt món trên thiết bị di động).</p>
       <p>Giá thực đơn được tính bằng Việt Nam đồng (VNĐ), đã bao gồm 5% phí phục vụ và thuế VAT theo quy định.</p>
       <p>All prices are in Vietnam Dong (VND), inclusive of 5% service charge and applicable VAT.</p>
     </footer>
@@ -697,11 +765,17 @@
         <strong>Room Service • 9:30 AM - 9:30 PM</strong>
         <span>Inclusive of 5% service charge &amp; VAT</span>
       </div>
-      <!-- Thay SO_NOI_BO_HOAC_HOTLINE bang so dien thoai/so noi bo dat mon can dung -->
-      <a class="call-btn" href="tel:02593874047" aria-label="Gọi đặt món Room Service">
-        <span>&#9742;</span>
-        <span>Order / Đặt món</span>
-      </a>
+      <div class="action-group">
+        <!-- Thay SO_HOTLINE_DI_DONG bang so hotline/tong dai neu can -->
+        <a class="call-btn" href="tel:SO_HOTLINE_DI_DONG" aria-label="Đặt món / Order Room Service">
+          <span>&#9742;</span>
+          <span>Order / Đặt món</span>
+        </a>
+        <span class="or-label">/</span>
+        <div class="desk-btn" aria-label="Gọi số nội bộ 555 từ điện thoại bàn tại phòng">
+          <span>&#9742; Gọi số nội bộ <strong>555</strong> </span>
+        </div>
+      </div>
     </div>
   </div>
 
